@@ -4,6 +4,7 @@ from notes.permission import AuthenticatePermission
 from notes.serializer import NoteSerializer
 from notes.pagination import ResultsSetPagination
 from rest_framework import generics
+from rest_framework.permissions import IsAdminUser
 
 
 
@@ -26,7 +27,8 @@ class NoteCreateView(generics.CreateAPIView):
 
 
 class NoteDetailView(generics.RetrieveAPIView):
-    permission_classes = [AuthenticatePermission]
+    permission_classes = [AuthenticatePermission, IsAdminUser]
+    serializer_class = NoteSerializer
     serializer_class = NoteSerializer
     pagination_class = ResultsSetPagination
     queryset = Note.objects.all()
